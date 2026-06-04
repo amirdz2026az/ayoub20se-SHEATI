@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite alternate;
+  --animate-wavy-glow: wavy-glow 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  @keyframes glow-pulse {
+    0% {
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+    }
+    100% {
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.9);
+    }
+  }
+
+  @keyframes wavy-glow {
+    0% {
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.6), 0 0 0 0 rgba(99, 102, 241, 0.3);
+    }
+    70% {
+      box-shadow: 0 0 0 8px rgba(59, 130, 246, 0), 0 0 0 16px rgba(99, 102, 241, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0), 0 0 0 0 rgba(99, 102, 241, 0);
+    }
+  }
+}
